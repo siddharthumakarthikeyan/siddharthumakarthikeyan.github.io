@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why robot manipulation is becoming a learning problem — Siddharth Umakarthikeyan</title><meta name="description" content="Learned policies promise competence in an unknown world, but classical controls provide the guarantees. Siddharth Umakarthikeyan on combining robot learning with guardrails.">
+<link rel="canonical" href="https://siddharthumakarthikeyan.github.io/blog/robot-learning-manipulation/">
+<meta property="og:type" content="website"><meta property="og:title" content="Why robot manipulation is becoming a learning problem — Siddharth Umakarthikeyan">
+<meta property="og:description" content="Learned policies promise competence in an unknown world, but classical controls provide the guarantees. Siddharth Umakarthikeyan on combining robot learning with guardrails."><meta property="og:url" content="https://siddharthumakarthikeyan.github.io/blog/robot-learning-manipulation/">
+<meta property="og:site_name" content="Siddharth Umakarthikeyan">
+<meta name="twitter:card" content="summary"><meta name="theme-color" content="#12233f">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap nav">
+<a class="brand" href="../../">Siddharth <span>Umakarthikeyan</span></a>
+<button class="menu-btn" aria-expanded="false" aria-label="Open navigation">Menu</button>
+<nav class="links" aria-label="Primary"><a href="../../about/">About</a><a href="../../research/">Research</a><a href="../../projects/">Projects</a><a href="../../experience/">Experience</a><a href="../../cv/">CV</a><a href="../../blog/" aria-current="page">Blog</a><a href="../../contact/">Contact</a></nav>
+</div></header>
+<main id="main">
+<div class="hero"><div class="wrap"><p class="eyebrow">Blog &middot; Robot learning</p>
+<h1 style="font-size:clamp(2.2rem,5vw,3.6rem)">Why robot manipulation is becoming a learning problem &mdash; and why controls still matter</h1>
+<p class="lede">Classical robotics gave us precision inside a known world. Learned policies promise competence in an unknown one. The interesting systems combine both.</p>
+<p class="meta">Siddharth Umakarthikeyan</p></div></div>
+<section><div class="wrap prose">
+<p>For most of its history, robotic manipulation was a geometry problem. If you knew where the object was, where the gripper was, and how the arm moved, you could compute a trajectory and execute it beautifully. Factories were arranged around this assumption: fixtures held parts in known poses, lighting was controlled, and variation was treated as a defect. Within those walls, classical methods remain superb &mdash; fast, repeatable and provably correct.</p>
+<p>The difficulty begins when the walls come down. A warehouse shelf, a kitchen counter or a hospital trolley does not present objects in known poses. Objects deform, occlude one another and arrive in combinations nobody enumerated. Writing rules for every case is not merely tedious; it is impossible in principle, because the long tail of the physical world is longer than any specification.</p>
+<h2>What learning actually changes</h2>
+<p>Learned policies change where the knowledge lives. Instead of encoding behaviour as geometry and rules, we collect demonstrations or experience and let a model absorb the regularities: how objects of a certain shape tend to be grasped, how a wrist should rotate as fingers close, how much compliance a contact needs. Vision-language-action models go further, connecting perception and language to action, so an instruction can select and shape behaviour rather than merely trigger a fixed routine. Action chunking, which predicts short sequences of actions at once, makes that behaviour smoother and more temporally coherent than step-by-step prediction.</p>
+<p>This is a genuine shift, and it is why manipulation research now looks increasingly like machine-learning research: datasets, scaling, evaluation harnesses and generalisation tests matter as much as kinematics once did.</p>
+<h2>Why controls do not retire</h2>
+<p>Yet a learned policy is, by construction, a statistical object. It interpolates well and extrapolates silently. It has no native notion of a joint limit, a force ceiling, a forbidden region or a safe stop. Asking a neural network alone to be responsible for physical safety is asking it to do the one job its training never specified.</p>
+<p>Classical control, by contrast, is built from guarantees: stability margins, constraint enforcement, impedance behaviour, watchdogs and fallbacks. These are not legacy habits to be unlearned. They are the layer that converts a plausible action into a permissible one.</p>
+<div class="callout"><p style="margin:0"><strong>The architecture I trust:</strong> learned policies propose, classical guardrails dispose. The policy decides what would be sensible; the control layer decides what is allowed, and can always say no.</p></div>
+<h2>Designing the combination</h2>
+<p>In practice this means treating the policy as one component in a system, not as the system. Perception should report uncertainty, not just labels. The policy should operate inside an envelope defined by workspace, force and velocity limits. Execution should be monitored against expectation, with recovery behaviours that do not depend on the same model that caused the problem. And evaluation should measure the worst decile of outcomes, not the highlight reel.</p>
+<p>None of this diminishes the learning. It is what allows learning to leave the laboratory. The robots that will matter in industry are not the ones with the most impressive demonstration video; they are the ones whose failure modes are boring.</p>
+<h2>The road ahead</h2>
+<p>Manipulation will keep becoming a learning problem, because the world refuses to be fully specified. Controls will keep mattering, because physics refuses to be negotiated with. Holding both truths at once is, I believe, the defining engineering skill of Physical AI &mdash; and it is the principle behind my research, my industry work and the teaching at <a href="https://radian-labs-academy.github.io/">Radian Labs</a>.</p>
+<p><a href="../">&larr; Back to all articles</a></p>
+</div></section>
+</main>
+<footer class="site"><div class="wrap foot">
+<div><p class="serif" style="color:#fff;font-size:1.3rem;margin-bottom:6px">Siddharth Umakarthikeyan</p>
+<p>Senior Robotics Researcher &middot; France<br>Robot learning &middot; Manipulation &middot; Perception &middot; Controls</p></div>
+<div><p><a href="mailto:siddharthumakarthikeyan@gmail.com">siddharthumakarthikeyan@gmail.com</a><br>
+<a href="https://www.linkedin.com/in/siddharthind">LinkedIn</a> &middot;
+<a href="https://github.com/siddharthumakarthikeyan">GitHub</a> &middot;
+<a href="https://radian-labs-academy.github.io/">Radian Labs</a></p>
+<p>&copy; <span id="year">2026</span> Siddharth Umakarthikeyan. All rights reserved.</p></div>
+</div></footer>
+<script src="../../assets/app.js" defer></script>
+</body></html>
