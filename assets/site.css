@@ -63,6 +63,12 @@ footer.site{padding:48px 0 38px;background:var(--navy2);color:#c9d2e0;font-size:
 footer.site a{color:#e8c98a}
 .foot{display:grid;grid-template-columns:1fr 1fr;gap:32px}
 .skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;background:var(--navy);color:#fff;padding:10px 16px;z-index:50}
+
+.card-caption{font-size:.83rem;color:var(--muted);margin:-8px 0 16px}
+.award-panel{aspect-ratio:4/3;margin:-26px -26px 20px;background:var(--navy);color:#e9e2d2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-bottom:1px solid var(--line);border-radius:4px 4px 0 0}
+.award-num{font-family:'DM Serif Display',Georgia,serif;font-size:4.6rem;line-height:1;color:#e8c98a;margin:0}
+.award-label{font-size:.85rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin:12px 0 0;color:#e9e2d2}
+figure.ga{padding:14px}
 @media(max-width:900px){
  .hero-grid,.show-row,.feature-row,.pub,.post-card{grid-template-columns:1fr;gap:26px}
  .flip figure{order:0}.portrait{margin:0;max-width:320px}
