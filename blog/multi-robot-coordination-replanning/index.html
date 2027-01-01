@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-robot coordination is a replanning problem — Siddharth Umakarthikeyan</title><meta name="description" content="Siddharth Umakarthikeyan on multi-robot systems: why heterogeneous robot teams need fast replanning, wrench-feasible workspaces and honest failure handling.">
+<link rel="canonical" href="https://siddharthumakarthikeyan.github.io/blog/multi-robot-coordination-replanning/">
+<meta property="og:type" content="article"><meta property="og:title" content="Multi-robot coordination is a replanning problem — Siddharth Umakarthikeyan">
+<meta property="og:description" content="A heterogeneous team of aerial and ground robots manipulating as one machine: what my Ph.D. research taught me about coordination, constraints and replanning above 10 Hz."><meta property="og:url" content="https://siddharthumakarthikeyan.github.io/blog/multi-robot-coordination-replanning/">
+<meta property="og:site_name" content="Siddharth Umakarthikeyan">
+<meta name="twitter:card" content="summary"><meta name="theme-color" content="#12233f">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/img.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Multi-robot coordination is a replanning problem","description":"Why heterogeneous robot teams need fast replanning, wrench-feasible workspaces and honest failure handling.","datePublished":"2027-01-01","author":{"@type":"Person","name":"Siddharth Umakarthikeyan","url":"https://siddharthumakarthikeyan.github.io/"},"mainEntityOfPage":"https://siddharthumakarthikeyan.github.io/blog/multi-robot-coordination-replanning/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap nav">
+<a class="brand" href="../../">Siddharth <span>Umakarthikeyan</span></a>
+<button class="menu-btn" aria-expanded="false" aria-label="Open navigation">Menu</button>
+<nav class="links" aria-label="Primary"><a href="../../about/">About</a><a href="../../research/">Research</a><a href="../../projects/">Projects</a><a href="../../experience/">Experience</a><a href="../../cv/">CV</a><a href="../../blog/" aria-current="page">Blog</a><a href="../../contact/">Contact</a></nav>
+</div></header>
+<main id="main">
+<div class="hero"><div class="wrap"><p class="eyebrow">Blog &middot; Multi-robot systems</p>
+<h1 style="font-size:clamp(2.2rem,5vw,3.6rem)">Multi-robot coordination is a replanning problem</h1>
+<p class="lede">One robot is a control problem. Several robots sharing one task are a negotiation with physics &mdash; and the negotiation never really ends.</p>
+<p class="meta">Siddharth Umakarthikeyan &middot; 1 January 2027</p></div></div>
+<section style="padding-top:8px"><div class="wrap prose">
+<p>My Ph.D. research centred on a deceptively simple question: can a heterogeneous team of aerial and ground robots manipulate a shared platform as if they were one machine? The system I modelled, planned and controlled was a quadrotor-based mobile cable-driven parallel manipulator &mdash; robots connected by cables, jointly positioning a platform none of them could move alone. In thesis validation the approach reached 98% task success with replanning above 10 Hz. Those two numbers, taken together, contain the real lesson: success came not from a perfect plan, but from the ability to keep replanning.</p>
+<h2>Why the first plan is never the plan</h2>
+<p>Single-robot planning can often assume a stable world between planning and execution. Multi-robot manipulation cannot. Every robot in the team is simultaneously an actuator and a disturbance: when one member moves, it changes the cable tensions, the feasible forces and the safe workspace for every other member. Add perception noise, aerodynamic effects on the aerial robots and the compliance of the cables themselves, and the state you planned for is already history by the time you act on it.</p>
+<p>This is why coordination should not be designed as a sequence of fixed trajectories. It should be designed as a loop: sense the team state, check it against the constraints that keep the shared platform controllable, and replan fast enough that the correction arrives while it is still a correction rather than a recovery.</p>
+<h2>Constraints are the coordination language</h2>
+<p>The most useful concept from this work is the wrench-feasible workspace: the set of platform poses and motions for which the team can actually generate the required forces and torques through its cables, within tension limits. Outside that set, no controller &mdash; classical or learned &mdash; can rescue the task, because the physics simply is not available.</p>
+<p>Treating feasibility as a first-class object changes how a team is coordinated. Instead of asking each robot to follow its own trajectory and hoping the combination works, the planner reasons about the shared constraint first, then distributes motion among the members. Non-planar path planning for the platform, tension distribution and individual robot control all become subordinate to one question: does the team remain able to exert the wrench the task requires?</p>
+<div class="callout"><p style="margin:0"><strong>The principle:</strong> coordinate the constraints, not just the trajectories. A team that stays inside its feasible set can improvise; a team that leaves it can only fail gracefully.</p></div>
+<h2>What this means beyond cable-driven robots</h2>
+<p>The same pattern appears wherever robots share a task: warehouse fleets negotiating aisle space, dual-arm manipulation, humanoid whole-body control, and multi-agent systems built on learned policies. In each case the durable architecture has three parts. First, an explicit model of what the team can and cannot do &mdash; feasibility before optimality. Second, replanning at a rate matched to how fast the shared state actually changes, not to how fast planning is convenient. Third, failure handling that assumes members will degrade, drift or drop out, and treats that as a replanning trigger rather than an exception.</p>
+<p>It is also where learned methods earn their place. A learned policy can propose coordination strategies that are hard to specify by hand, but it should propose them inside a feasibility envelope it cannot violate &mdash; the same division of labour I described for manipulation in <a href="../robot-learning-manipulation/">why robot manipulation is becoming a learning problem</a>. Learning supplies judgement; constraints supply guarantees.</p>
+<h2>Honest engineering for teams</h2>
+<p>Multi-robot systems are often sold on the elegance of the team. The engineering reality is less photogenic: state estimation across members, communication latency, tension or force limits, and the long tail of partial failures. The systems that work are the ones designed for that reality from the start &mdash; fast replanning, explicit feasibility, and boring failure modes.</p>
+<p>That discipline, developed in my <a href="../../research/">research on multi-robot systems and cable-driven manipulation</a>, is what I now bring to robot learning and Physical AI: teams of capabilities, coordinated under constraints, replanning continuously. One robot is a control problem. A team is a promise you have to keep re-making, ten times a second.</p>
+<p><a href="../">&larr; Back to all articles</a></p>
+</div></section>
+</main>
+<footer class="site"><div class="wrap foot">
+<div><p class="serif" style="color:#fff;font-size:1.3rem;margin-bottom:6px">Siddharth Umakarthikeyan</p>
+<p>Senior Robotics Researcher &middot; France<br>Robot learning &middot; Manipulation &middot; Perception &middot; Controls</p></div>
+<div><p><a href="mailto:siddharthumakarthikeyan@gmail.com">siddharthumakarthikeyan@gmail.com</a><br>
+<a href="https://www.linkedin.com/in/siddharthind">LinkedIn</a> &middot;
+<a href="https://github.com/siddharthumakarthikeyan">GitHub</a> &middot;
+<a href="https://radian-labs-academy.github.io/">Radian Labs</a></p>
+<p>&copy; <span id="year">2026</span> Siddharth Umakarthikeyan. All rights reserved.</p></div>
+</div></footer>
+<script src="../../assets/app.js" defer></script>
+</body></html>
